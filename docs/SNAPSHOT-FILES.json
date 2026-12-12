@@ -19,8 +19,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "85f577c0e80dfcb6863eb324fd44296feea650582bf66ca7a7b278ba04aeaabd",
-      "bytes": 6791
+      "sha256": "970ec01a757e704df8b18f881df2405aea2497e77ddb4c964cac289b0081e104",
+      "bytes": 8540
     },
     {
       "path": "SECURITY.md",
@@ -59,8 +59,8 @@
     },
     {
       "path": "docs/REPRODUCING.md",
-      "sha256": "c0f33b33385b11344f6b4f376ad4df840400c53b92476301ccd5c4f5f09ab829",
-      "bytes": 3999
+      "sha256": "dbf5166bffbf2b7ce093ab2cb3e202eff088728a1c15e9a5318d1a182a445625",
+      "bytes": 5693
     },
     {
       "path": "docs/RESEARCH_NOTES.md",
@@ -68,9 +68,24 @@
       "bytes": 11688
     },
     {
+      "path": "docs/TRY_IT.md",
+      "sha256": "f8e8e3ef9e5063fe2baf4a4e6e6faefb07ae84ac4b0467395c093391a383f1d5",
+      "bytes": 7472
+    },
+    {
       "path": "docs/VERIFICATION.md",
       "sha256": "30dfd0c691a90c9a8d2fd1286849d83ae6c6df6f09963d322ea3b0b5eb32b51b",
       "bytes": 2561
+    },
+    {
+      "path": "docs/diagrams/architecture.dot",
+      "sha256": "8159b4a4032433b83358a62436e83f1bd41f3598cdf55cfe272358e6d6b27da4",
+      "bytes": 908
+    },
+    {
+      "path": "docs/diagrams/architecture.svg",
+      "sha256": "472b7652e3b90f07f69c583183ff6d2bd223f77c1038ee20bafebb7a9c9143ee",
+      "bytes": 7701
     },
     {
       "path": "docs/verification-2026-12-12.json",
@@ -202,5 +217,6 @@
       "sha256": "1220fb8d7ec2f41e790ef850c14d1a0e4d87fc2a49cadd082f0b1f4727ba99c3",
       "bytes": 3867
     }
-  ]
+  ],
+  "refined_on": "2026-12-12"
 }

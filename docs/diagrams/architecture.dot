@@ -1,0 +1,18 @@
+digraph architecture {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.3", nodesep="0.35", ranksep="0.42", splines=polyline];
+  node [shape=box, style="rounded,filled", fillcolor="#eef4ff", color="#8ca8d4", fontname="Arial", fontsize=16, fontcolor="#172742", margin="0.20,0.13", penwidth=1.2];
+  edge [color="#526d98", arrowsize=0.75, penwidth=1.5, fontname="Arial", fontsize=12, fontcolor="#334c71"];
+  Image [label="Image observations"];
+  Constraints [label="References and camera\nconstraints"];
+  Solver [label="Geometry or depth estimator"];
+  Geometry [label="Estimated visible geometry"];
+  Evaluation [label="Independent evaluation"];
+  Contract [label="Units, provenance,\nuncertainty and unknowns"];
+  Assumptions [label="Explicit assumptions"];
+  Image -> Constraints;
+  Constraints -> Solver;
+  Solver -> Geometry;
+  Geometry -> Evaluation;
+  Evaluation -> Contract;
+  Assumptions -> Contract;
+}

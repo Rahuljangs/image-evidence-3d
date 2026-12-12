@@ -4,6 +4,8 @@
 
 This research project compares projective measurement, calibrated triangulation, image stereo matching and learned monocular depth. Each experiment keeps its inputs, numerical method, measurements and limitations close to the code. An accompanying JSON evidence contract shows how a downstream reconstruction agent could distinguish observations from assumptions.
 
+The project began with a practical idea from image-based height analysis: extract reference dimensions, perspective and other visible constraints before asking a model to build 3D geometry. These four PoCs test that measurement layer. The later LLM-assisted builder is still a proposed application, and its improvement over an unconstrained reconstruction has not been measured.
+
 ![Synthetic single-view height measurement with a known reference](experiments/single_view/single_view_geometry.png)
 
 *A seeded synthetic scene: the estimator receives image annotations and a 2 m reference. It does not receive the target height, camera pose or target depth.*
@@ -11,6 +13,8 @@ This research project compares projective measurement, calibrated triangulation,
 ## Start with the geometry
 
 Use Python **3.12**. The synthetic experiments need no account, API key, downloaded dataset, trained model or GPU.
+
+For a no-install introduction, follow the [guided evidence tour](docs/TRY_IT.md#inspect-the-results-without-installing-anything). For a free local trial, the commands below run entirely on your CPU after dependency installation. The private repository currently requires GitHub access; there is no project-hosted upload-and-reconstruct demo.
 
 ```sh
 git clone https://github.com/Rahuljangs/image-evidence-3d.git
@@ -32,6 +36,8 @@ python experiments/multiview/run.py
 
 Those commands write to `runs/single_view/` and `runs/multiview/`. Every runner accepts `--output-dir`. See [reproduction](docs/REPRODUCING.md) for the optional real-image and learned-depth paths.
 
+The expected verification receipt reports `passed: true`, with **62 single-view** and **222 multiview** numeric comparisons. The [hands-on guide](docs/TRY_IT.md#change-one-assumption) shows how to reproduce the raised-ground-plane failure and reference-scale error without editing the solver or overwriting results.
+
 ## Four experiments, four different claims
 
 - **Single-view height transfer.** A naive pixel ratio estimates a 1.72 m target as 1.154 m because reference and target are at different depths. Projective geometry recovers 1.720 m in the ideal synthetic scene. At 1 px independent endpoint noise, 2,000 trials have 0.81% median absolute error. Raising the target base 35 cm while assuming one ground plane introduces 18.92% error. This verifies a geometric solver, not automatic detection or real-person measurement. [Code and evidence](experiments/single_view/).
@@ -47,15 +53,9 @@ These figures describe the original 2026-12-05 study. [Verification](docs/VERIFI
 
 ## An evidence contract for reconstruction
 
-```mermaid
-flowchart LR
-    Image[Image observations] --> Constraints[References and camera constraints]
-    Constraints --> Solver[Geometry or depth estimator]
-    Solver --> Geometry[Estimated visible geometry]
-    Geometry --> Evaluation[Independent evaluation]
-    Evaluation --> Contract[Units, provenance, uncertainty and unknowns]
-    Assumptions[Explicit assumptions] --> Contract
-```
+![Image Evidence 3D architecture](docs/diagrams/architecture.svg)
+
+[Editable diagram source](docs/diagrams/architecture.dot)
 
 The [original evidence manifest](evidence_manifest.json) retains the original study record. `build_evidence_manifest.py` creates an expanded four-experiment contract from retained result files and explicitly marks absent generated artifacts:
 
@@ -65,6 +65,8 @@ python build_evidence_manifest.py
 
 The new contract goes to `runs/evidence_manifest.json`. A learned prior remains a prior; a generated backside cannot be presented as an observed surface. [Architecture and evidence](docs/ARCHITECTURE.md) explains this boundary.
 
+In the intended workflow, an LLM would organize observed corners, edges, planes, silhouettes, landmarks and cross-view matches; ask for missing reference dimensions or views; and explain the remaining uncertainty. Numerical geometry would perform the measurement and consistency checks. The [evidence checklist and next physical-object experiment](docs/TRY_IT.md#from-a-demonstration-to-a-physical-object) make that division concrete without presenting it as a completed product.
+
 ## Explore the source
 
 - `experiments/single_view/` — vanishing geometry, height transfer, noise and assumption sensitivity.
@@ -73,6 +75,8 @@ The new contract goes to `runs/evidence_manifest.json`. A learned prior remains 
 - `experiments/monocular/` — pinned Small checkpoint, strict model loading, relative-depth inference and ordering evaluation.
 - `tools/verify.py` — independent fresh output locations, seeded result comparisons and evidence checks.
 - `docs/` — reproduction, provenance, scope, verification and the [full original research narrative](docs/RESEARCH_NOTES.md).
+
+For a related browser illustration, the [official Depth Anything V2 demo](https://huggingface.co/spaces/depth-anything/Depth-Anything-V2) belongs to the upstream authors. Its checked source uses the **Large** model, while this repository evaluated a pinned **Small** checkpoint. It is an optional illustration of relative depth; its current anonymous inference and quota were not verified during this refinement. The local synthetic trial above is the verified route that needs no paid service.
 
 ## Status and contribution
 
