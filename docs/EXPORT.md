@@ -10,4 +10,14 @@ Excluded: virtual environments and caches; raw Middlebury photographs, disparity
 
 The original root `evidence_manifest.json` remains an archival record with its original artifact references. The current builder writes a new contract, includes the multiview stage, and marks artifact availability explicitly. New runs default to ignored directories rather than overwriting the archive.
 
-A separate `docs/SNAPSHOT-FILES.json` records the final distributed file hashes, excluding itself. It describes this private source snapshot, not a complete historical workstation backup. Public release still needs an original-code license choice; dataset-derived media should be reviewed separately before any later distribution.
+A separate `docs/SNAPSHOT-FILES.json` records the original prepared source
+snapshot's file hashes, excluding itself. It is retained as historical evidence
+and is not a manifest of the later Python package or current checkout.
+
+The 0.1.0 package extraction adds `src/image_evidence_3d`, package metadata,
+tests, owned synthetic regression fixtures, an offline example and publishing
+workflows. It leaves `experiments/`, the original evidence manifest and both
+historical source/snapshot manifests unchanged. Original code and documentation
+now use the owner-selected MIT license; third-party terms remain separate.
+See [package release scope](PACKAGE-RELEASE.md) for the wheel/sdist contents.
+Dataset-derived media remain excluded from these distributions.

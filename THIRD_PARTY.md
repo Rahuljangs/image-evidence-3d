@@ -2,7 +2,7 @@
 
 ## Original material
 
-The geometry experiment scripts, seeded synthetic scenes, plots, meshes, evidence contract and research narrative are retained from the project workspace. No project-wide license was present, and this private snapshot does not invent a new license grant. [Export scope](docs/EXPORT.md) identifies source changes and excluded material.
+The geometry experiment scripts, seeded synthetic scenes, plots, meshes, evidence contract and research narrative are retained from the project workspace. The owner has selected the [MIT license](LICENSE) for original source code and accompanying documentation, including the extracted `image_evidence_3d` package. Owned synthetic examples and regression fixtures accompany that code. This grant does not relicense third-party material. [Export scope](docs/EXPORT.md) identifies source changes and excluded material.
 
 ## Middlebury benchmark
 
@@ -14,7 +14,7 @@ Raw images/calibration/disparity and the derived comparison images, colored clou
 
 The optional model is [Depth Anything V2 Small, Transformers version, at the pinned revision](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/blob/5426e4f0f36572d16453bbda7a8389317b1bef99/README.md). Its model card specifies Apache-2.0. The [upstream repository](https://github.com/DepthAnything/Depth-Anything-V2) credits Lihe Yang and collaborators. This project's contribution is the bounded inference/evaluation experiment, not the pretrained model.
 
-Only its small configuration/processor JSON files are retained, with exact SHA-256 identities in `experiments/monocular/results.json`. Model weights are not included. The [Apache-2.0 text](third_party/DEPTH_ANYTHING_LICENSE.txt) applies to the corresponding upstream material, not automatically to original project code. Other Depth Anything model sizes can have different terms; this provenance concerns only the pinned Small checkpoint.
+Only its small configuration/processor JSON files are retained, with exact SHA-256 identities in `experiments/monocular/results.json`. Model weights are not included. The [Apache-2.0 text](third_party/DEPTH_ANYTHING_LICENSE.txt) applies to the corresponding upstream material, separately from the MIT license for original project code. Other Depth Anything model sizes can have different terms; this provenance concerns only the pinned Small checkpoint.
 
 ## Numerical libraries and prior work
 

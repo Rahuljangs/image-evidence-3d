@@ -9,6 +9,18 @@ Start with the [synthetic reproduction](docs/REPRODUCING.md), then describe a co
 - Do not use scoring ground truth to fill predictions, select a favorable example, or silently tune the final comparison.
 - Use owned or appropriately licensed synthetic/real inputs. Do not commit private photographs, model weights or raw third-party datasets.
 
-Run `python tools/verify.py` for changes to the geometry or evidence contract. For real-stereo changes, include a new receipt and a comparison using the same verified input hashes. Model experiments need their own environment, checkpoint identity, task metrics and limits; CI deliberately avoids downloading weights.
+For library changes, install `python -m pip install -e '.[test]'` and run
+`python -I -m pytest -q tests`. Build the wheel and sdist and test their clean
+installs as described in [package release checks](docs/PACKAGE-RELEASE.md).
+Keep plotting, model loading, filesystem writes and network access outside
+`src/image_evidence_3d`. Extend the finite-input, scale and degeneracy tests when
+changing numerical behavior; preserve the source-unit and evidence boundaries.
 
-Original project licensing is still undecided for public release. Keep third-party notices attached to copied material and document its source.
+Run `python tools/verify.py` with the pinned synthetic environment for changes to
+the historical experiment runners or expanded archival evidence contract. For
+real-stereo changes, include a new receipt and a comparison using the same
+verified input hashes. Model experiments need their own environment, checkpoint
+identity, task metrics and limits; CI deliberately avoids downloading weights.
+
+Contributions to original source code and documentation use the [MIT license](LICENSE).
+Keep third-party notices attached to copied material and document its source.

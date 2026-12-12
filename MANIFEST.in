@@ -1,0 +1,10 @@
+include LICENSE README.md PACKAGE_README.md THIRD_PARTY.md
+include docs/API.md docs/PACKAGE-RELEASE.md
+recursive-include src *.py py.typed
+recursive-include examples *.py
+recursive-include tests *.py *.json
+exclude SOURCE-MANIFEST.json evidence_manifest.json
+prune experiments
+prune runs
+prune data
+prune .github

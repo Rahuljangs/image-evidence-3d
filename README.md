@@ -1,6 +1,51 @@
-# Image Evidence to Measured 3D
+# Image Evidence 3D
 
 **Small, inspectable experiments in recovering geometry from images—with scale, assumptions and missing surfaces made explicit.**
+
+The **`image-evidence-3d` Python library** provides projective height transfer,
+calibrated two-view triangulation, projection/reprojection checks and
+JSON-ready evidence records. Its core needs only NumPy and runs entirely
+offline. Supply image annotations or matched points and camera calibration;
+the library performs numerical measurement, not automatic photo interpretation.
+
+## Install and use the library
+
+Python **3.10+**:
+
+```sh
+python -m pip install image-evidence-3d
+```
+
+For an unreleased source checkout, use `python -m pip install .` instead.
+
+```python
+import numpy as np
+from image_evidence_3d import triangulate_points, evidence_record
+
+# Supplied 800 px focal length and 0.4 m camera separation.
+K = np.array([[800., 0., 320.], [0., 800., 240.], [0., 0., 1.]])
+left = K @ np.column_stack([np.eye(3), np.zeros(3)])
+right = K @ np.column_stack([np.eye(3), [-.4, 0., 0.]])
+result = triangulate_points([[320., 240.]], [[240., 240.]], left, right)
+print(result.points.round(6))  # [[0. 0. 4.]] metres
+record = evidence_record(result, sources=["left-frame", "right-frame", "calibration"],
+                         coordinate_frame="Left camera: x right, y down, z forward; metres")
+```
+
+[API and coordinate conventions](docs/API.md) · [Complete offline example](examples/offline_geometry.py) · [Package release and build checks](docs/PACKAGE-RELEASE.md)
+
+`recover_height(annotations, reference_height=2.0)` estimates an upright target's
+height from a known reference and annotated parallel lines. Invalid or
+degenerate geometry raises `GeometryError`; no invalid rows are silently
+discarded. Result diagnostics describe reprojection and ray geometry, not a
+guarantee of physical accuracy. [The API guide](docs/API.md) states the required
+shared-plane, scale, calibration and correspondence assumptions.
+
+Optional `image-evidence-3d[visualization]` and `image-evidence-3d[cv]` dependency
+groups add plotting libraries and OpenCV. Models, benchmark images and the
+experiment archive are not bundled in the installed library.
+
+## The research behind the library
 
 This research project compares projective measurement, calibrated triangulation, image stereo matching and learned monocular depth. Each experiment keeps its inputs, numerical method, measurements and limitations close to the code. An accompanying JSON evidence contract shows how a downstream reconstruction agent could distinguish observations from assumptions.
 
@@ -14,7 +59,7 @@ The project began with a practical idea from image-based height analysis: extrac
 
 Use Python **3.12**. The synthetic experiments need no account, API key, downloaded dataset, trained model or GPU.
 
-For a no-install introduction, follow the [guided evidence tour](docs/TRY_IT.md#inspect-the-results-without-installing-anything). For a free local trial, the commands below run entirely on your CPU after dependency installation. The private repository currently requires GitHub access; there is no project-hosted upload-and-reconstruct demo.
+For a no-install introduction, follow the [guided evidence tour](docs/TRY_IT.md#inspect-the-results-without-installing-anything). For a free local trial, the commands below run entirely on your CPU after dependency installation. There is no project-hosted upload-and-reconstruct demo.
 
 ```sh
 git clone https://github.com/Rahuljangs/image-evidence-3d.git
@@ -84,4 +129,7 @@ This is a research repository with four bounded experiments. It has not establis
 
 Useful contributions include explicit assumption-failure cases, independently measured physical objects, calibrated uncertainty, and comparisons that report missing geometry alongside error. See [CONTRIBUTING](CONTRIBUTING.md), [data handling](SECURITY.md), and [third-party provenance](THIRD_PARTY.md).
 
-The repository is private while public-release preparation continues. No blanket license for original project material has been assigned here. Upstream code, models and datasets retain their own terms.
+Original source code and accompanying documentation are available under the
+[MIT license](LICENSE). Upstream code, models and datasets retain their own
+terms; this license does not grant rights to benchmark photographs or model
+weights. See [third-party provenance](THIRD_PARTY.md).
