@@ -1,0 +1,174 @@
+{
+  "schema_version": "0.1",
+  "purpose": "Evidence contract example for a downstream reconstruction agent",
+  "created_on": "2026-12-05",
+  "units": {
+    "length": "m",
+    "image_coordinates": "px"
+  },
+  "policy": "Do not promote an assumption or a generated hidden surface into an observed measurement.",
+  "scene_relationships": "Synthetic experiments use separate scenes; real stereo and monocular experiments share the same Motorcycle benchmark scene.",
+  "single_view": {
+    "scene_kind": "synthetic_solver_verification",
+    "observations": {
+      "file": "experiments/single_view/image_annotations.json",
+      "origin": "simulated_pinhole_projection",
+      "coordinate_origin": "top_left",
+      "x_direction": "right",
+      "y_direction": "down"
+    },
+    "scale_reference": {
+      "value": 2.0,
+      "unit": "m",
+      "provenance": "provided_synthetic_reference"
+    },
+    "measurement": {
+      "name": "target_height",
+      "value": 1.7199999999999982,
+      "unit": "m",
+      "method": "projective_height_transfer",
+      "status": "estimated_from_2d_and_reference"
+    },
+    "sensitivity_scenario": {
+      "annotation_noise_sigma_px": 1,
+      "trials": 2000,
+      "central_95_percent_simulated_height_interval_m": [
+        1.6800770669905778,
+        1.761426042066825
+      ],
+      "interpretation": "Monte Carlo sensitivity under stated independent Gaussian noise; not a calibrated real-image confidence interval."
+    },
+    "assumptions": [
+      "pinhole camera with no uncorrected lens distortion",
+      "reference and target upright",
+      "reference and target bases on one plane",
+      "correct parallel-direction annotations"
+    ],
+    "failure_example": {
+      "recovered_height_m": 2.045405405405405,
+      "error_percent": 18.918918918918905
+    },
+    "unknowns": [
+      "target surface shape",
+      "target thickness",
+      "hidden surfaces",
+      "real-world annotation error"
+    ]
+  },
+  "real_stereo": {
+    "scene_kind": "real_calibrated_benchmark",
+    "source": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/",
+    "input_provenance": {
+      "calib.txt": {
+        "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/calib.txt",
+        "sha256": "04ad21246ac7beb81fd7d8d9ad908da855f89c0818dcd90461d6d3a50f96d48b"
+      },
+      "im0.png": {
+        "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/im0.png",
+        "sha256": "caed0f8d075dd962c3720b134c6684f3b8e0cbd621c608c626093c6427b08edf"
+      },
+      "im1.png": {
+        "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/im1.png",
+        "sha256": "3202c23bdab212b31f4f6505607f0d539a8bdf59fc20ea85cc2b5a43012ac3c0"
+      },
+      "disp0.pfm": {
+        "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/disp0.pfm",
+        "sha256": "e380ceec77374a25ab0632c5cefe9c5f431aff545f8397157d3915566a77c2fd"
+      }
+    },
+    "camera": {
+      "status": "provided_by_dataset",
+      "baseline_m": 0.193001,
+      "focal_px": 994.97775,
+      "principal_point_px": [
+        310.818,
+        254.50175
+      ],
+      "image_size_px": [
+        741,
+        500
+      ],
+      "axis_convention": "x right, y down, z forward; origin left camera optical centre"
+    },
+    "geometry": {
+      "file": "experiments/real_stereo/motorcycle_visible_surface.ply",
+      "type": "colored_point_cloud",
+      "vertices": 17461,
+      "units": "m",
+      "status": "triangulated_visible_surface_estimate",
+      "scale_provenance": "known_camera_baseline",
+      "filter": "left_right_disparity_consistency_without_ground_truth",
+      "watertight": false,
+      "hidden_surface_completion": false
+    },
+    "validation": {
+      "source": "independent_dataset_depth_used_only_for_scoring",
+      "population": "full_resolution_of_test_depth_map_before_point_cloud_subsampling",
+      "metric_scope": "camera_axis_depth_on_accepted_pixels",
+      "evaluated_pixels": 273334,
+      "coverage_of_gt_valid_pct": 75.9100856485853,
+      "median_disparity_error_px": 0.17655181884765625,
+      "mean_disparity_error_px": 1.0132414102554321,
+      "bad_gt1px_pct_of_evaluated": 7.654005721937264,
+      "median_depth_error_mm": 7.029891014099121,
+      "p90_depth_error_mm": 39.627410888671875,
+      "median_relative_depth_error_pct": 0.2576789855957031,
+      "p90_relative_depth_error_pct": 1.0836831331253052,
+      "within_1px_pct_of_all_gt_valid_including_unmatched": 70.09992334951511
+    },
+    "assumptions": [
+      "Provided rectified images, intrinsics and known 193.001 mm camera baseline.",
+      "Disparity search range uses the benchmark-provided ndisp bound.",
+      "One fixed parameter set; ground truth used only for scoring, never filling/export.",
+      "Metrics are depth along camera Z, not object dimensions or full 3D mesh error.",
+      "Accuracy reported on accepted pixels; coverage and missing pixels reported separately.",
+      "Downsampling and nearest GT sampling affect depth-boundary errors.",
+      "No monocular model, automatic camera estimation or hidden-surface reconstruction tested."
+    ],
+    "unknowns": [
+      "unmatched and rejected geometry",
+      "unseen backsides",
+      "per-point calibrated uncertainty",
+      "accuracy on other objects"
+    ]
+  },
+  "monocular": {
+    "scene_kind": "real_benchmark_one_photo",
+    "model_id": "depth-anything/Depth-Anything-V2-Small-hf",
+    "model_revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+    "checkpoint_sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+    "input_image_sha256": "caed0f8d075dd962c3720b134c6684f3b8e0cbd621c608c626093c6427b08edf",
+    "prediction": {
+      "file": "experiments/monocular/relative_inverse_depth.npy",
+      "status": "learned_relative_depth_estimate",
+      "use_as": "soft_geometric_prior",
+      "units": "arbitrary_inverse_depth",
+      "metric_scale": "unknown",
+      "direction": "larger_values_are_closer"
+    },
+    "validation": {
+      "spearman_correlation": 0.9719326153654156,
+      "ordinal_pair_accuracy_percent": 98.97299511842846,
+      "eligible_pairs": 144011,
+      "eligibility": "true depths differ by more than 10% of nearer depth",
+      "ground_truth_used_for_inference_or_calibration": false
+    },
+    "limitations": [
+      "One familiar benchmark scene, not a generalization benchmark; training overlap unknown.",
+      "Rank/order metrics measure closer-vs-farther consistency, not dimensions or metric accuracy.",
+      "Random pixel pairs often span easy large depth differences; accuracy is not local-boundary quality.",
+      "Ground truth is sampled at quarter-resolution pixel centres; boundary sampling can affect scores.",
+      "Ground truth and calibration are evaluation-only; model receives one RGB image.",
+      "No 3D mesh, hidden surface inference, camera estimation, or scale recovery is evaluated here."
+    ]
+  },
+  "not_evaluated": [
+    "LLM-generated model accuracy",
+    "generative 3D baseline vs constrained generation",
+    "automatic single-view annotation",
+    "automatic camera calibration",
+    "monocular metric scale recovery",
+    "complete object meshing",
+    "physical validation of real human height"
+  ]
+}

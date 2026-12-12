@@ -1,0 +1,95 @@
+{
+  "experiment": "real_calibrated_stereo",
+  "date": "2026-12-05",
+  "dataset": "Middlebury 2014 Motorcycle-perfect",
+  "source": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/",
+  "status": "executed",
+  "synthetic": false,
+  "input_size_px": [
+    741,
+    500
+  ],
+  "resize_scale": 0.25,
+  "baseline_mm": 193.001,
+  "focal_px_resized": 994.97775,
+  "principal_point_resized": [
+    310.818,
+    254.50175
+  ],
+  "doffs_px_resized": 31.08575,
+  "gt_valid_pixels": 360076,
+  "gt_depth_range_m": [
+    2.1103363037109375,
+    5.020801544189453
+  ],
+  "parameters": {
+    "numDisparities": 80,
+    "blockSize": 5,
+    "P1": 600,
+    "P2": 2400,
+    "disp12MaxDiff": 1,
+    "preFilterCap": 31,
+    "uniquenessRatio": 10,
+    "speckleWindowSize": 100,
+    "speckleRange": 2,
+    "mode": 2
+  },
+  "matching_seconds_including_reverse": 0.023053500015521422,
+  "raw": {
+    "evaluated_pixels": 304488,
+    "coverage_of_gt_valid_pct": 84.56214799097968,
+    "median_disparity_error_px": 0.1808462142944336,
+    "mean_disparity_error_px": 1.135143518447876,
+    "bad_gt1px_pct_of_evaluated": 8.855849820025748,
+    "median_depth_error_mm": 7.463932037353516,
+    "p90_depth_error_mm": 46.90565872192383,
+    "median_relative_depth_error_pct": 0.26860013604164124,
+    "p90_relative_depth_error_pct": 1.3184707164764404,
+    "within_1px_pct_of_all_gt_valid_including_unmatched": 77.0734511603106
+  },
+  "left_right_consistent": {
+    "evaluated_pixels": 273334,
+    "coverage_of_gt_valid_pct": 75.9100856485853,
+    "median_disparity_error_px": 0.17655181884765625,
+    "mean_disparity_error_px": 1.0132414102554321,
+    "bad_gt1px_pct_of_evaluated": 7.654005721937264,
+    "median_depth_error_mm": 7.029891014099121,
+    "p90_depth_error_mm": 39.627410888671875,
+    "median_relative_depth_error_pct": 0.2576789855957031,
+    "p90_relative_depth_error_pct": 1.0836831331253052,
+    "within_1px_pct_of_all_gt_valid_including_unmatched": 70.09992334951511
+  },
+  "exported_vertices": 17461,
+  "dependencies": {
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "matplotlib": "3.11.2"
+  },
+  "assumptions": [
+    "Provided rectified images, intrinsics and known 193.001 mm camera baseline.",
+    "Disparity search range uses the benchmark-provided ndisp bound.",
+    "One fixed parameter set; ground truth used only for scoring, never filling/export.",
+    "Metrics are depth along camera Z, not object dimensions or full 3D mesh error.",
+    "Accuracy reported on accepted pixels; coverage and missing pixels reported separately.",
+    "Downsampling and nearest GT sampling affect depth-boundary errors.",
+    "No monocular model, automatic camera estimation or hidden-surface reconstruction tested."
+  ],
+  "inputs": {
+    "calib.txt": {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/calib.txt",
+      "sha256": "04ad21246ac7beb81fd7d8d9ad908da855f89c0818dcd90461d6d3a50f96d48b"
+    },
+    "im0.png": {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/im0.png",
+      "sha256": "caed0f8d075dd962c3720b134c6684f3b8e0cbd621c608c626093c6427b08edf"
+    },
+    "im1.png": {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/im1.png",
+      "sha256": "3202c23bdab212b31f4f6505607f0d539a8bdf59fc20ea85cc2b5a43012ac3c0"
+    },
+    "disp0.pfm": {
+      "url": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/disp0.pfm",
+      "sha256": "e380ceec77374a25ab0632c5cefe9c5f431aff545f8397157d3915566a77c2fd"
+    }
+  }
+}

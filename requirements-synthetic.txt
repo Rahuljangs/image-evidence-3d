@@ -1,0 +1,4 @@
+# Offline geometry experiments and their plots; no OpenCV or model dependency.
+numpy==2.5.5
+matplotlib==3.11.2
+pillow==13.0.0

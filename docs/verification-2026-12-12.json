@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "scope": "Fresh seeded synthetic studies and retained real-result contract consistency; no learned model, network request or new real-scene validation.",
+  "numeric_tolerance": {
+    "relative": 1e-06,
+    "absolute": 1e-06
+  },
+  "checks": {
+    "single_view": {
+      "passed": true,
+      "numeric_values_compared": 62
+    },
+    "multiview": {
+      "passed": true,
+      "numeric_values_compared": 222
+    },
+    "evidence_contract": {
+      "passed": true,
+      "experiments": 4,
+      "retained_files_unchanged": 19
+    }
+  },
+  "additional_checks": {
+    "date": "2026-12-12",
+    "fresh_stereo_matches_original": true,
+    "compared": [
+      "raw metrics",
+      "filtered metrics",
+      "vertex count",
+      "input hashes",
+      "image size",
+      "baseline"
+    ],
+    "input_validation_checks": 3,
+    "model_inference_rerun": false,
+    "retained_model_config_hashes_verified": true
+  }
+}

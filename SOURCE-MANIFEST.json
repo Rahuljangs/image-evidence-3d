@@ -1,0 +1,128 @@
+{
+  "source_snapshot": "2026-12-12",
+  "original_experiment_date": "2026-12-05",
+  "scope": "Source identities before portable-output and documentation packaging changes. Final hashes are recorded separately.",
+  "files": [
+    {
+      "path": "build_evidence_manifest.py",
+      "source_sha256": "2423ed276386963cb85dbb76407b654496c4be7c1706f6bdc7b8fb28c6cf814a",
+      "bytes": 5858
+    },
+    {
+      "path": "evidence_manifest.json",
+      "source_sha256": "6245be6fd1cbe6f80eda4560cdaf87895191642dbbf9604feba69c93a4af98eb",
+      "bytes": 7337
+    },
+    {
+      "path": "experiments/monocular/config.json",
+      "source_sha256": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75",
+      "bytes": 950
+    },
+    {
+      "path": "experiments/monocular/preprocessor_config.json",
+      "source_sha256": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84",
+      "bytes": 775
+    },
+    {
+      "path": "experiments/monocular/results.json",
+      "source_sha256": "1abd7488da676c94db87af569e04326f69962ef7113bf3310dae338299cafc41",
+      "bytes": 2540
+    },
+    {
+      "path": "experiments/monocular/run.py",
+      "source_sha256": "fb96ba15823b60f6442ecdb599f13da6272731b4aad080871e414a00a6532d5e",
+      "bytes": 9515
+    },
+    {
+      "path": "experiments/multiview/baseline_noise_results.png",
+      "source_sha256": "68d6be2f41a888ed16bfa56b71aaf3d1d169902d7bf00ae39cbea057d57fcbde",
+      "bytes": 187418
+    },
+    {
+      "path": "experiments/multiview/baseline_noise_sweep.csv",
+      "source_sha256": "a884375b4f12e1e68cf27e2f87a5542900fad656810849f8966f3b93c01c62b2",
+      "bytes": 2530
+    },
+    {
+      "path": "experiments/multiview/reconstructed_surface.obj",
+      "source_sha256": "8a041ac6bd48d83cff870855535e584247fea5e7c0663985f48497cb780e3fda",
+      "bytes": 33138
+    },
+    {
+      "path": "experiments/multiview/reconstructed_surface.ply",
+      "source_sha256": "15bb14651319141263e5c7e8a04abe4f91be01feb1257790a1974b716c4d0085",
+      "bytes": 19399
+    },
+    {
+      "path": "experiments/multiview/results.json",
+      "source_sha256": "3e1fd3510111dc57a59bff54676c6e9ef63b25bf1e62a10aa5bd515b564b1db4",
+      "bytes": 10881
+    },
+    {
+      "path": "experiments/multiview/run.py",
+      "source_sha256": "3c8741be0e1d07de30403b019e5af2c89ae8a1e351302124ff43bcb2c34df1a6",
+      "bytes": 13867
+    },
+    {
+      "path": "experiments/multiview/stereo_reconstruction.png",
+      "source_sha256": "44f93b2693c9f4f8bcd9c829ba484a592aef113d2a0cf225da71cb4a150156eb",
+      "bytes": 533190
+    },
+    {
+      "path": "experiments/multiview/synthetic_observations.npz",
+      "source_sha256": "6e2a4ab5a037bffa5eb098b92dd9d71e6c9325e26ff76175269ebef0f316a8ee",
+      "bytes": 32112
+    },
+    {
+      "path": "experiments/real_stereo/results.json",
+      "source_sha256": "cd57c362fe8b4678e8a313a2790e0877a0d8f36f8a9e58f48949d50013f18ade",
+      "bytes": 3608
+    },
+    {
+      "path": "experiments/real_stereo/run.py",
+      "source_sha256": "5ab97f512e29e33bc56fc2b9ca5397219768bdf12478fdf523205084f9cb4fb1",
+      "bytes": 9804
+    },
+    {
+      "path": "experiments/single_view/image_annotations.json",
+      "source_sha256": "a2326e8a3bb4345b3b512517a48f4a670ebf9bfb624409f743b819b16f323e28",
+      "bytes": 2173
+    },
+    {
+      "path": "experiments/single_view/metrics.json",
+      "source_sha256": "aaa993e83c6749e43c61262df2805507b8c8c83ad60ebb328c586865bff55416",
+      "bytes": 3703
+    },
+    {
+      "path": "experiments/single_view/noise_and_assumptions.png",
+      "source_sha256": "8ee73bf93160e8865fa624c24b0191998f3da9e8122a6734880e400042cb8440",
+      "bytes": 88783
+    },
+    {
+      "path": "experiments/single_view/run.py",
+      "source_sha256": "eee70c6abd03435d76ebb16fa11d2ee4e4cd5a4045b21ed7631900b0f8f3fbd9",
+      "bytes": 12826
+    },
+    {
+      "path": "experiments/single_view/single_view_geometry.png",
+      "source_sha256": "39a24323dc28c20d827a12fa55af0d2ece4ffb23db88e884beff9df3419fd211",
+      "bytes": 147600
+    },
+    {
+      "path": "requirements-monocular.txt",
+      "source_sha256": "3656c64c57bc0c9f63841b3becb5b0a6cf4c8a32a59b6f781888929a7047bd69",
+      "bytes": 186
+    },
+    {
+      "path": "requirements.txt",
+      "source_sha256": "2e892f16665a4886aa2efd188925e5d0ec1dc1b5555abee7ede3233b2b54af09",
+      "bytes": 150
+    },
+    {
+      "path": "docs/RESEARCH_NOTES.md",
+      "original_path": "README.md",
+      "source_sha256": "7d7b8830f55b8edd17d2848f75d7df68d41cf9544de18a1ea51c02590637be85",
+      "bytes": 11640
+    }
+  ]
+}

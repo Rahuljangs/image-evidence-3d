@@ -1,0 +1,300 @@
+{
+  "experiment": "Synthetic calibrated stereo, supplied correspondences and camera poses",
+  "seed": 20261205,
+  "image_size_px": [
+    1280,
+    960
+  ],
+  "focal_length_px": 1000,
+  "points": 520,
+  "trials_per_nonzero_noise_case": 100,
+  "world_units": "metres",
+  "surface_depth_range_m": [
+    4.201614611652662,
+    4.798385388347338
+  ],
+  "noise_model": "Independent zero-mean Gaussian perturbation of x,y in both views; sigma in pixels",
+  "assumptions": [
+    "Exact camera intrinsics and relative poses are supplied.",
+    "2D point correspondences are supplied, not found in images.",
+    "No lens distortion, rolling shutter, motion, or mismatched features.",
+    "Main baseline sweep knows physical baseline, hence metric scale.",
+    "Scale experiment instead knows a 1.5 m edge; absolute scale otherwise ambiguous.",
+    "Mesh connectivity is supplied from the synthetic grid; hidden surfaces are not reconstructed."
+  ],
+  "sweep": [
+    {
+      "baseline_m": 0.03,
+      "pixel_noise_sigma": 0.0,
+      "sample_count": 520,
+      "median_3d_error_cm": 2.4191400292546044e-12,
+      "p95_3d_error_cm": 6.519748283075684e-12,
+      "median_depth_error_cm": 2.398081733190338e-12,
+      "median_reprojection_error_px": 5.684341886080802e-14,
+      "p95_reprojection_error_px": 1.7053025658242404e-13,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.03,
+      "pixel_noise_sigma": 0.25,
+      "sample_count": 52000,
+      "median_3d_error_cm": 16.215104831800037,
+      "p95_3d_error_cm": 48.17960212258765,
+      "median_depth_error_cm": 16.105783434874255,
+      "median_reprojection_error_px": 0.11844350386099814,
+      "p95_reprojection_error_px": 0.3459756415488189,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.03,
+      "pixel_noise_sigma": 0.5,
+      "sample_count": 52000,
+      "median_3d_error_cm": 32.18795144919555,
+      "p95_3d_error_cm": 99.18330705364026,
+      "median_depth_error_cm": 31.938859430472057,
+      "median_reprojection_error_px": 0.23940301136115819,
+      "p95_reprojection_error_px": 0.6957495383518107,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.03,
+      "pixel_noise_sigma": 1.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 63.46902326626247,
+      "p95_3d_error_cm": 242.83245421439412,
+      "median_depth_error_cm": 62.97591696475868,
+      "median_reprojection_error_px": 0.47941457850802205,
+      "p95_reprojection_error_px": 1.3889964705597404,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.03,
+      "pixel_noise_sigma": 2.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 122.86027734172484,
+      "p95_3d_error_cm": 1039.7466953474272,
+      "median_depth_error_cm": 122.03045448464943,
+      "median_reprojection_error_px": 0.9656877271228239,
+      "p95_reprojection_error_px": 2.7780231944120852,
+      "negative_depth_percent": 0.971153846153846
+    },
+    {
+      "baseline_m": 0.1,
+      "pixel_noise_sigma": 0.0,
+      "sample_count": 520,
+      "median_3d_error_cm": 9.804050499140148e-13,
+      "p95_3d_error_cm": 3.658984446059541e-12,
+      "median_depth_error_cm": 9.769962616701378e-13,
+      "median_reprojection_error_px": 8.038873388460929e-14,
+      "p95_reprojection_error_px": 2.0495186137532011e-13,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.1,
+      "pixel_noise_sigma": 0.25,
+      "sample_count": 52000,
+      "median_3d_error_cm": 4.862433088587974,
+      "p95_3d_error_cm": 14.207804167754084,
+      "median_depth_error_cm": 4.829736409373808,
+      "median_reprojection_error_px": 0.11830274023847892,
+      "p95_reprojection_error_px": 0.34631204746522903,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.1,
+      "pixel_noise_sigma": 0.5,
+      "sample_count": 52000,
+      "median_3d_error_cm": 9.698684879851236,
+      "p95_3d_error_cm": 28.442429502837918,
+      "median_depth_error_cm": 9.632051363638672,
+      "median_reprojection_error_px": 0.2361123355805306,
+      "p95_reprojection_error_px": 0.6940939593205402,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.1,
+      "pixel_noise_sigma": 1.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 19.307497822823795,
+      "p95_3d_error_cm": 57.602130337745926,
+      "median_depth_error_cm": 19.17282751914233,
+      "median_reprojection_error_px": 0.4776625741098692,
+      "p95_reprojection_error_px": 1.3840180097318595,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.1,
+      "pixel_noise_sigma": 2.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 38.35881926375102,
+      "p95_3d_error_cm": 122.90241058811637,
+      "median_depth_error_cm": 38.10320474686124,
+      "median_reprojection_error_px": 0.9526408164738811,
+      "p95_reprojection_error_px": 2.7503926533970717,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.5,
+      "pixel_noise_sigma": 0.0,
+      "sample_count": 520,
+      "median_3d_error_cm": 2.6674429483525247e-13,
+      "p95_3d_error_cm": 7.222681296350554e-13,
+      "median_depth_error_cm": 2.6645352591003757e-13,
+      "median_reprojection_error_px": 1.1368683772161603e-13,
+      "p95_reprojection_error_px": 2.3437142008433856e-13,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.5,
+      "pixel_noise_sigma": 0.25,
+      "sample_count": 52000,
+      "median_3d_error_cm": 0.984319241360037,
+      "p95_3d_error_cm": 2.862892691992751,
+      "median_depth_error_cm": 0.9701835793301861,
+      "median_reprojection_error_px": 0.1191293051956567,
+      "p95_reprojection_error_px": 0.346850005297236,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.5,
+      "pixel_noise_sigma": 0.5,
+      "sample_count": 52000,
+      "median_3d_error_cm": 1.9566092319425084,
+      "p95_3d_error_cm": 5.664428501898548,
+      "median_depth_error_cm": 1.929148594567076,
+      "median_reprojection_error_px": 0.23790528168516378,
+      "p95_reprojection_error_px": 0.6900349880184317,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.5,
+      "pixel_noise_sigma": 1.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 3.9178157196021997,
+      "p95_3d_error_cm": 11.439105963619296,
+      "median_depth_error_cm": 3.8606721470915595,
+      "median_reprojection_error_px": 0.4791119777560697,
+      "p95_reprojection_error_px": 1.3910765830855023,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 0.5,
+      "pixel_noise_sigma": 2.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 7.838836863394712,
+      "p95_3d_error_cm": 22.797773515591427,
+      "median_depth_error_cm": 7.7169936082644774,
+      "median_reprojection_error_px": 0.9521694983139086,
+      "p95_reprojection_error_px": 2.773337400647006,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 1.0,
+      "pixel_noise_sigma": 0.0,
+      "sample_count": 520,
+      "median_3d_error_cm": 1.0461403690870684e-13,
+      "p95_3d_error_cm": 3.7797735798314776e-13,
+      "median_depth_error_cm": 8.881784197001252e-14,
+      "median_reprojection_error_px": 1.1368683772161603e-13,
+      "p95_reprojection_error_px": 2.2737367544323206e-13,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 1.0,
+      "pixel_noise_sigma": 0.25,
+      "sample_count": 52000,
+      "median_3d_error_cm": 0.5020713578066213,
+      "p95_3d_error_cm": 1.4469123664865005,
+      "median_depth_error_cm": 0.48285986782379275,
+      "median_reprojection_error_px": 0.11945927231489398,
+      "p95_reprojection_error_px": 0.3467610976063894,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 1.0,
+      "pixel_noise_sigma": 0.5,
+      "sample_count": 52000,
+      "median_3d_error_cm": 1.0082078955412905,
+      "p95_3d_error_cm": 2.876961398355752,
+      "median_depth_error_cm": 0.9724611727536026,
+      "median_reprojection_error_px": 0.23950344926582404,
+      "p95_reprojection_error_px": 0.6904925979480953,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 1.0,
+      "pixel_noise_sigma": 1.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 1.983580166409131,
+      "p95_3d_error_cm": 5.715789455175466,
+      "median_depth_error_cm": 1.908643547439981,
+      "median_reprojection_error_px": 0.47700464371748075,
+      "p95_reprojection_error_px": 1.3981543566472876,
+      "negative_depth_percent": 0.0
+    },
+    {
+      "baseline_m": 1.0,
+      "pixel_noise_sigma": 2.0,
+      "sample_count": 52000,
+      "median_3d_error_cm": 4.009242584909156,
+      "p95_3d_error_cm": 11.553952319235664,
+      "median_depth_error_cm": 3.8530892003969974,
+      "median_reprojection_error_px": 0.9521285182041643,
+      "p95_reprojection_error_px": 2.7713036656551076,
+      "negative_depth_percent": 0.0
+    }
+  ],
+  "scale_invariance": {
+    "world_and_baseline_scale_factor": 3.7,
+    "maximum_image_change_px": 1.1368683772161603e-13
+  },
+  "reference_scale_recovery": {
+    "physical_reference_length_m": 1.5,
+    "simulation_baseline_m": 0.25,
+    "reconstruction_baseline_arbitrary_units": 1.0,
+    "cases": [
+      {
+        "pixel_noise_sigma": 0.0,
+        "median_raw_edge_arbitrary_units": 6.000000000000008,
+        "median_scale_metres_per_arbitrary_unit": 0.24999999999999967,
+        "scale_p05": 0.24999999999999967,
+        "scale_p95": 0.24999999999999967,
+        "median_3d_error_after_reference_cm": 6.267138742179741e-13,
+        "p95_3d_error_after_reference_cm": 1.7964916118950439e-12
+      },
+      {
+        "pixel_noise_sigma": 0.5,
+        "median_raw_edge_arbitrary_units": 6.005801238574165,
+        "median_scale_metres_per_arbitrary_unit": 0.2497585172822563,
+        "scale_p05": 0.24647677466900694,
+        "scale_p95": 0.25301579916918315,
+        "median_3d_error_after_reference_cm": 4.587422035335983,
+        "p95_3d_error_after_reference_cm": 13.345913372549553
+      },
+      {
+        "pixel_noise_sigma": 1.0,
+        "median_raw_edge_arbitrary_units": 6.051990251315674,
+        "median_scale_metres_per_arbitrary_unit": 0.2478523611215924,
+        "scale_p05": 0.2410908386096773,
+        "scale_p95": 0.25710759451245424,
+        "median_3d_error_after_reference_cm": 10.467950387029676,
+        "p95_3d_error_after_reference_cm": 30.336120647293107
+      }
+    ]
+  },
+  "exported_example": {
+    "baseline_m": 1.0,
+    "pixel_noise_sigma": 0.5,
+    "median_3d_error_cm": 1.0394199277121052,
+    "p95_3d_error_cm": 2.9374662044872153,
+    "median_depth_error_cm": 1.0050544315539423,
+    "median_reprojection_error_px": 0.22650319469569907,
+    "p95_reprojection_error_px": 0.6894737320468594,
+    "negative_depth_percent": 0.0
+  },
+  "checks": {
+    "noiseless_reconstruction": "passed",
+    "scale_invariance": "passed",
+    "noiseless_reference_scale_recovery": "passed"
+  }
+}

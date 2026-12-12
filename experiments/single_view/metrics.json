@@ -1,0 +1,119 @@
+{
+  "experiment": "Synthetic single-view metrology; no learned model or real-photo validation",
+  "seed": 314159,
+  "estimator_inputs": [
+    "2D reference base and top",
+    "2D target base and top",
+    "four line segments in each of two ground-parallel directions",
+    "four vertical line segments",
+    "reference height in meters"
+  ],
+  "not_supplied_to_estimator": [
+    "camera intrinsics",
+    "camera pose",
+    "target depth",
+    "target height"
+  ],
+  "assumptions": [
+    "pinhole camera with no uncorrected lens distortion",
+    "reference and target upright",
+    "reference and target bases on one plane",
+    "correct parallel-direction annotations"
+  ],
+  "truth": {
+    "reference_height_m": 2.0,
+    "target_height_m": 1.72,
+    "camera_height_m": 2.2,
+    "target_ground_offset_m": 0.0
+  },
+  "ideal": {
+    "recovered_height_m": 1.7199999999999982,
+    "absolute_error_m": 1.7763568394002505e-15,
+    "naive_pixel_ratio_height_m": 1.1541410021750835,
+    "naive_error_percent": -32.89877894330909
+  },
+  "noise_trials": [
+    {
+      "annotation_noise_sigma_px": 0.0,
+      "trials": 2000,
+      "failed_trials": 0,
+      "median_height_m": 1.7199999999999982,
+      "height_p025_m": 1.7199999999999982,
+      "height_p975_m": 1.7199999999999982,
+      "median_absolute_error_percent": 9.992007221626409e-14,
+      "p95_absolute_error_percent": 9.992007221626409e-14
+    },
+    {
+      "annotation_noise_sigma_px": 0.5,
+      "trials": 2000,
+      "failed_trials": 0,
+      "median_height_m": 1.7202819423759876,
+      "height_p025_m": 1.7004999859434915,
+      "height_p975_m": 1.7399099828117062,
+      "median_absolute_error_percent": 0.40584549337657205,
+      "p95_absolute_error_percent": 1.1517158559855867
+    },
+    {
+      "annotation_noise_sigma_px": 1.0,
+      "trials": 2000,
+      "failed_trials": 0,
+      "median_height_m": 1.7200183591235838,
+      "height_p025_m": 1.6800770669905778,
+      "height_p975_m": 1.761426042066825,
+      "median_absolute_error_percent": 0.810030361016506,
+      "p95_absolute_error_percent": 2.3630259521497288
+    },
+    {
+      "annotation_noise_sigma_px": 2.0,
+      "trials": 2000,
+      "failed_trials": 0,
+      "median_height_m": 1.7202518266551747,
+      "height_p025_m": 1.6432083505062893,
+      "height_p975_m": 1.8020448726656564,
+      "median_absolute_error_percent": 1.5790858156498,
+      "p95_absolute_error_percent": 4.588783137248331
+    },
+    {
+      "annotation_noise_sigma_px": 4.0,
+      "trials": 2000,
+      "failed_trials": 0,
+      "median_height_m": 1.7217137363289932,
+      "height_p025_m": 1.5648172284012685,
+      "height_p975_m": 1.8892012428165292,
+      "median_absolute_error_percent": 3.110032905783122,
+      "p95_absolute_error_percent": 9.485862310581894
+    }
+  ],
+  "assumption_violations": {
+    "target_base_raised_035m": {
+      "recovered_height_m": 2.045405405405405,
+      "error_percent": 18.918918918918905
+    },
+    "reference_10_percent_too_small": {
+      "recovered_height_m": 1.5479999999999985,
+      "error_percent": -10.000000000000087
+    }
+  },
+  "global_scale_ambiguity_without_known_reference": [
+    {
+      "scene_scale_factor": 0.5,
+      "target_height_m": 0.86,
+      "maximum_image_coordinate_difference_px": 0.0
+    },
+    {
+      "scene_scale_factor": 1.0,
+      "target_height_m": 1.72,
+      "maximum_image_coordinate_difference_px": 0.0
+    },
+    {
+      "scene_scale_factor": 2.0,
+      "target_height_m": 3.44,
+      "maximum_image_coordinate_difference_px": 0.0
+    }
+  ],
+  "self_checks": [
+    "ideal recovery within 1e-8 m",
+    "0.5x/1x/2x scenes project identically within 1e-9 pixels",
+    "reference-scale error propagates proportionally"
+  ]
+}

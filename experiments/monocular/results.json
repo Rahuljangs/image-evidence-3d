@@ -1,0 +1,54 @@
+{
+  "status": "success",
+  "experiment": "Single-photo learned RELATIVE inverse depth on Middlebury Motorcycle-perfect",
+  "model_id": "depth-anything/Depth-Anything-V2-Small-hf",
+  "model_revision": "5426e4f0f36572d16453bbda7a8389317b1bef99",
+  "model_card": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf",
+  "model_license_as_reported_by_official_card": "Apache-2.0",
+  "input_image": "../real_stereo/data/im0.png",
+  "source_scene": "https://vision.middlebury.edu/stereo/data/scenes2014/datasets/Motorcycle-perfect/",
+  "image_sha256": "caed0f8d075dd962c3720b134c6684f3b8e0cbd621c608c626093c6427b08edf",
+  "file_sha256": {
+    "config.json": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75",
+    "preprocessor_config.json": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84",
+    "model.safetensors": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70"
+  },
+  "weights_downloaded_bytes": 99173660,
+  "weights_saved_to_disk": false,
+  "torch_version": "2.15.0",
+  "transformers_version": "5.24.1",
+  "official_v4_to_v5_dinov2_key_renaming_applied": true,
+  "device": "mps",
+  "input_size_px": [
+    741,
+    500
+  ],
+  "model_tensor_shape": [
+    1,
+    3,
+    518,
+    770
+  ],
+  "forward_passes": 1,
+  "download_seconds": 11.580089666997083,
+  "forward_and_output_resize_seconds": 1.1266018330061343,
+  "total_seconds": 14.046544167009415,
+  "valid_ground_truth_pixels": 360076,
+  "spearman_correlation_prediction_vs_gt_disparity": 0.9719326153654156,
+  "ordinal_pairs_sampled": 200000,
+  "ordinal_pairs_with_gt_depth_separation_gt10percent": 144011,
+  "ordinal_pair_accuracy_percent": 98.97299511842846,
+  "ordinal_sampling_seed": 20261205,
+  "output_units": "arbitrary relative inverse-depth units, NOT metres",
+  "ground_truth_used_for_inference_or_calibration": false,
+  "limitations": [
+    "One familiar benchmark scene, not a generalization benchmark; training overlap unknown.",
+    "Rank/order metrics measure closer-vs-farther consistency, not dimensions or metric accuracy.",
+    "Random pixel pairs often span easy large depth differences; accuracy is not local-boundary quality.",
+    "Ground truth is sampled at quarter-resolution pixel centres; boundary sampling can affect scores.",
+    "Ground truth and calibration are evaluation-only; model receives one RGB image.",
+    "No 3D mesh, hidden surface inference, camera estimation, or scale recovery is evaluated here."
+  ],
+  "finite_prediction_pixels": 370500,
+  "total_prediction_pixels": 370500
+}

@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+runs/
+data/
+experiments/real_stereo/data/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+# Raw and derived Middlebury artifacts are acquired/regenerated outside Git.
+experiments/real_stereo/comparison.png
+experiments/real_stereo/motorcycle_visible_surface.ply
+experiments/monocular/comparison.png
+experiments/monocular/relative_inverse_depth.npy
