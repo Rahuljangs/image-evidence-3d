@@ -1,6 +1,8 @@
 # Image Evidence 3D
 
-**Small, inspectable experiments in recovering geometry from images—with scale, assumptions and missing surfaces made explicit.**
+**Measure objects in images and reconstruct visible 3D points from calibrated camera pairs.**
+
+![Matching points in two calibrated views gives depth by triangulation. A synthetic 520-point surface illustrates the method. The separate Middlebury test measured 7.03 mm median depth error.](https://raw.githubusercontent.com/Rahuljangs/image-evidence-3d/main/docs/diagrams/overview.svg)
 
 The **`image-evidence-3d` Python library** provides projective height transfer,
 calibrated two-view triangulation, projection/reprojection checks and
